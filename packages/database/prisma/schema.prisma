@@ -23,7 +23,7 @@ enum SandboxStatus {
 enum TerminalStatus {
   CONNECTED
   DISCONNECTED
-  CLOSED
+  
 }
 
 model User {
