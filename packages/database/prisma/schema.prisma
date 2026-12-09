@@ -12,11 +12,69 @@ datasource db {
   provider = "postgresql"
 }
 
+enum SandboxStatus {
+  RUNNING
+  PAUSED
+  RESUMEING
+  STOPPED
+  EXPIRED
+}
+
+enum TerminalStatus {
+  CONNECTED
+  DISCONNECTED
+  CLOSED
+}
+
 model User {
   id       String @id @default(uuid())
   username String @unique
   email    String @unique
-  password String
+  password String?
 
   createdAt DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Sandbox {
+  id        String    @id @default(uuid())
+  userId    String
+  projectId   String
+  status      SandboxStatus
+  lastActivateAt  DateTime
+  
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Project {
+  id        String      @id @default(uuid())
+  userId    String
+  name      String
+  language  String
+
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model Terminal {
+  id          String      @id @default(uuid())
+  sandboxId   String
+  userId      String
+  status      TerminalStatus
+
+  createdAt   DateTime      @default(now())
+  lastConnectedAt   DateTime
+}
+
+model  File {
+  id        String        @id @default(uuid())
+  projectId   String
+  parentId      String
+  name        String
+  content     String
+  path        String
+
+  createdAt     DateTime      @default(now())
+  updatedAt      DateTime     @updatedAt
 }
