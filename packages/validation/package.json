@@ -6,6 +6,9 @@
   "scripts": {
     "typecheck": "bun check"
   },
+  "exports": {
+    ".": "./index.ts"
+  },
   "devDependencies": {
     "@types/bun": "latest"
   },
