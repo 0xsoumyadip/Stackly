@@ -1,17 +1,6 @@
 import { z } from "zod";
 import { SandboxStatus, TerminalStatus } from "database";
 
-export const signUpUserSchema = z.object({
-    username: z.string().trim(),
-    email: z.string().email("Please enter a valid email.").trim(),
-    password: z.string().optional()
-});
-
-export const signInUserSchema = z.object({
-    email: z.string().email("Please enter a valid email.").trim(),
-    password: z.string().optional()
-});
-
 export const sandboxSchema = z.object({
     userId: z.string().uuid("Please enter a valid user id"),
     projectId: z.string().uuid("Please enter a valid project id"),
