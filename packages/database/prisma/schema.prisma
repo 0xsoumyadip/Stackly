@@ -17,7 +17,7 @@ enum SandboxStatus {
   PAUSED
   RESUMEING
   STOPPED
-  EXPIRED
+  TERMINATED
 }
 
 enum TerminalStatus {
@@ -96,6 +96,7 @@ model Sandbox {
   id             String        @id @default(uuid())
   userId         String
   projectId      String
+  e2bSandboxId    String
   status         SandboxStatus
   lastActivateAt DateTime
 

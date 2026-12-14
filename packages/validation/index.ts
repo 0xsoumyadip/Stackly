@@ -2,9 +2,7 @@ import { z } from "zod";
 import { SandboxStatus, TerminalStatus } from "database";
 
 export const sandboxSchema = z.object({
-    userId: z.string().uuid("Please enter a valid user id"),
     projectId: z.string().uuid("Please enter a valid project id"),
-    status: z.enum(SandboxStatus),
 });
 
 export const projectSchema = z.object({
