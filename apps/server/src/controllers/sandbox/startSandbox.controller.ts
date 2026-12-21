@@ -16,7 +16,7 @@ export const startSandbox = async(req: Request, res: Response) => {
             })
         }
 
-        const parsedData = sandboxSchema.safeParse(projectId);
+        const parsedData = sandboxSchema.safeParse({projectId});
 
         if(!parsedData.success) {
             return res.status(400).json({

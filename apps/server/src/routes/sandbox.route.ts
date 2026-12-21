@@ -8,10 +8,10 @@ import { deleteSandbox } from "../controllers/sandbox/deleteSandbox.controller";
 
 const route = Router();
 
-route.post("/sandbox/start", authentication, startSandbox);
-route.get("/sandbox", authentication, getSandbox);
-route.post("/sandbox/:sandboxId", authentication, pauseSandbox);
-route.post("/sandbox/:sandboxId", authentication, resumeSandbox);
-route.delete("/sandbox/:sandboxId", authentication, deleteSandbox);
+route.post("/sandbox/start/:projectId", authentication, startSandbox);
+route.post("/sandbox/:projectId/pause", authentication, pauseSandbox);
+route.post("/sandbox/:projectId/resume", authentication, resumeSandbox);
+route.delete("/sandbox/:projectId", authentication, deleteSandbox);
+route.get("/sandbox/:sandboxId", authentication, getSandbox);
 
 export default route;

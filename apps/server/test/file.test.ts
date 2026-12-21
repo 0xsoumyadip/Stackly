@@ -130,7 +130,7 @@ describe("file routes", () => {
     ]);
 
     const response = await request(createApp()).get(
-      `/project/${PROJECT_ID}/files`
+      `/project/${PROJECT_ID}/files`,
     );
 
     expect(response.status).toBe(200);

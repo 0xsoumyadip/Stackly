@@ -8,8 +8,8 @@ import { deleteProject } from "../controllers/projects/deleteProject.controller"
 
 const route = Router();
 
-route.post("/porjects", authentication, createProject);
-route.get("/porjects", authentication, getAllProjects);
+route.post("/projects", authentication, createProject);
+route.get("/projects", authentication, getAllProjects);
 route.get("/projects/:projectId", authentication, getOneProject);
 route.put("/projects/:projectId", authentication, updateProject);
 route.delete("/projects/:projectId", authentication, deleteProject);

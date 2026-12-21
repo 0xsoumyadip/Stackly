@@ -9,7 +9,7 @@ import { deleteFile } from "../controllers/file/deleteFile.controller";
 const route = Router();
 
 route.post("/project/:projectId/files", authentication, createFile);
-route.get("/porject/:projectId/files", authentication, getAllFiles);
+route.get("/project/:projectId/files", authentication, getAllFiles);
 route.get("/project/:projectId/files/:fileId", authentication, getOneFile);
 route.put("/project/:projectId/files/:fileId", authentication, updateFile);
 route.delete("/project/:projectId/files/:fileId", authentication, deleteFile);
