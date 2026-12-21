@@ -5,10 +5,15 @@
   "private": true,
   "scripts": {
     "typecheck": "bun check",
-    "dev": "bun index.ts"
+    "dev": "bun index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "typescript": "^7"

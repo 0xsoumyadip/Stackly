@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { prisma } from "database";
 
-export const getAllFile = async(req: Request, res: Response) => {
+export const getAllFiles = async(req: Request, res: Response) => {
     try {
 
         const {projectId} = req.params;
