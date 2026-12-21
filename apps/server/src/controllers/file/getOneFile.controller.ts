@@ -4,18 +4,29 @@ import { file } from "bun";
 
 export const getOneFile = async (req: Request, res: Response) => {
   try {
-    const { fileId } = req.params;
+    const { fileId, projectId } = req.params;
 
     if (typeof fileId !== "string") {
       return res.status(400).json({
         success: false,
-        message: "INVALID FILE ID",
+        message: "INVALID FILE ID!!",
       });
+    }
+
+    if(typeof projectId !== "string") {
+      return res.status(400).json({
+        success: false,
+        message: "INVALID PROJECT ID!!"
+      })
     }
 
     const file = await prisma.file.findUnique({
       where: {
         id: fileId,
+        projectId,
+        project: {
+          userId: req.user.id
+        }
       },
     });
 

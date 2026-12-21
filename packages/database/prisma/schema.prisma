@@ -25,6 +25,11 @@ enum TerminalStatus {
   DISCONNECTED
 }
 
+enum FileType {
+  FILE
+  FOLDER
+}
+
 model User {
   id            String     @id @default(uuid())
   username      String
@@ -148,8 +153,9 @@ model File {
   projectId String
   parentId  String
   name      String
-  content   String
+  content   String?
   path      String
+  type      FileType?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

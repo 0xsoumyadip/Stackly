@@ -15,7 +15,10 @@ export const getAllFile = async(req: Request, res: Response) => {
 
         const files = await prisma.file.findMany({
             where: {
-                projectId
+                projectId,
+                project: {
+                    userId: req.user.id
+                }
             }
         });
 

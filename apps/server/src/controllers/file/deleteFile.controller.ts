@@ -3,7 +3,7 @@ import { prisma } from "database";
 
 export const deleteFile = async (req: Request, res: Response) => {
   try {
-    const { fileId } = req.params;
+    const { fileId, projectId } = req.params;
 
     if (typeof fileId !== "string") {
       return res.status(400).json({
@@ -12,9 +12,20 @@ export const deleteFile = async (req: Request, res: Response) => {
       });
     }
 
+    if( typeof projectId !== "string") {
+      return res.status(400).json({
+        success: false,
+        message: "INVALID PROJECT ID!!"
+      })
+    }
+
     const existFile = await prisma.file.findUnique({
       where: {
         id: fileId,
+        projectId,
+        project: {
+          userId: req.user.id
+        }
       },
     });
 

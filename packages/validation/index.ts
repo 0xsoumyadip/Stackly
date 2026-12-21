@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SandboxStatus, TerminalStatus } from "database";
+import { SandboxStatus, TerminalStatus, FileType } from "database";
 
 export const sandboxSchema = z.object({
     projectId: z.string().uuid("Please enter a valid project id"),
@@ -22,5 +22,6 @@ export const fileSchema = z.object({
     parentId: z.string().uuid("Please enter a valid parent id."),
     name: z.string().trim(),
     path: z.string().trim(),
-    content: z.string()
+    content: z.string().optional(),
+    type: z.enum(FileType).optional()
 });

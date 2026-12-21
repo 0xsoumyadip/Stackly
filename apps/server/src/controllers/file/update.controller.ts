@@ -3,7 +3,7 @@ import { prisma } from "database";
 
 export const updateFile = async (req: Request, res: Response) => {
   try {
-    const { fileId } = req.params;
+    const { fileId, projectId } = req.params;
     const { newName, newContent, newPath } = req.body;
 
     if (typeof fileId !== "string") {
@@ -11,11 +11,22 @@ export const updateFile = async (req: Request, res: Response) => {
         success: false,
         message: "INVALID FILE ID!!",
       });
+    } 
+
+    if(typeof projectId !== "string") {
+      return res.status(400).json({
+        success: false,
+        message: "IVALID PROJECT ID!!"
+      })
     }
 
     const existFile = await prisma.file.findUnique({
       where: {
         id: fileId,
+        projectId,
+        project: {
+          userId: req.user.id
+        }
       },
     });
 
