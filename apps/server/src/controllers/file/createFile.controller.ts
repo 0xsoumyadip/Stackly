@@ -4,18 +4,24 @@ import { fileSchema } from "validation";
 
 export const createFile = async (req: Request, res: Response) => {
   try {
-
     const { projectId } = req.params;
 
-    if(typeof projectId !== "string") {
-        return res.status(400).json({
-            success: false,
-            message: "INVALID PROJECT ID!!"
-        })
+    if (typeof projectId !== "string") {
+      return res.status(400).json({
+        success: false,
+        message: "INVALID PROJECT ID!!",
+      });
     }
 
-    const{ name, content, parentId, type, path } = req.body;
-    const parsedData = fileSchema.safeParse({name, content, parentId, type, path, projectId});
+    const { name, content, parentId, type, path } = req.body;
+    const parsedData = fileSchema.safeParse({
+      name,
+      content,
+      parentId,
+      type,
+      path,
+      projectId,
+    });
 
     if (!parsedData.success) {
       return res.status(400).json({
@@ -24,7 +30,7 @@ export const createFile = async (req: Request, res: Response) => {
       });
     }
 
-    const project = await prisma.project.findFirst({
+    const project = await prisma.project.findUnique({
       where: {
         id: parsedData.data.projectId,
         userId: req.user.id,
@@ -58,7 +64,9 @@ export const createFile = async (req: Request, res: Response) => {
     const newFile = await prisma.file.create({
       data: {
         projectId: parsedData.data.projectId,
-        parentId: parsedData.data.parentId,
+        parentId: parsedData.data.parentId
+          ? parsedData.data.parentId
+          : project.id,
         name: parsedData.data.name,
         content:
           parsedData.data.type === "FILE"

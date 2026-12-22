@@ -4,20 +4,34 @@ import { prisma } from "database";
 export const getSandbox = async (req: Request, res: Response) => {
     try {
 
-        const { sandboxId } = req.params;
+        const { projectId } = req.params;
         const userId = req.user.id;
 
-        if(typeof sandboxId !== "string"){
+        if(typeof projectId !== "string"){
             return res.status(400).json({
                 success: false,
                 message: "INVALID SANDBOX ID!!"
             })
         }
 
-        const exitSandbox = await prisma.sandbox.findUnique({
+        const project = await prisma.project.findUnique({
             where: {
-                id: sandboxId,
+                id: projectId,
                 userId
+            }
+        });
+
+        if(!project) {
+            return res.status(404).json({
+                success: false,
+                message: "NO PROJECT FOUND!!"
+            })
+        }
+
+        const exitSandbox = await prisma.sandbox.findFirst({
+            where: {
+               projectId: project.id,
+               userId
             }
         });
 

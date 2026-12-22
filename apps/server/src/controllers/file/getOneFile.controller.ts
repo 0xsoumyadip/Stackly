@@ -1,6 +1,5 @@
 import type { Request, Response } from "express";
 import { prisma } from "database";
-import { file } from "bun";
 
 export const getOneFile = async (req: Request, res: Response) => {
   try {

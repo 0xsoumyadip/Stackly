@@ -12,6 +12,6 @@ route.post("/sandbox/start/:projectId", authentication, startSandbox);
 route.post("/sandbox/:projectId/pause", authentication, pauseSandbox);
 route.post("/sandbox/:projectId/resume", authentication, resumeSandbox);
 route.delete("/sandbox/:projectId", authentication, deleteSandbox);
-route.get("/sandbox/:sandboxId", authentication, getSandbox);
+route.get("/sandbox/:projectId", authentication, getSandbox);
 
 export default route;

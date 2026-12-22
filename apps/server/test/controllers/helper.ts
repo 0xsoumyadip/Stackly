@@ -14,3 +14,4 @@ export function authenticateAs(userId: string) {
     next();
   };
 }
+

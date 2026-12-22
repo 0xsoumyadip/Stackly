@@ -13,11 +13,14 @@ const { prismaMock } = vi.hoisted(() => ({
   prismaMock: {
     project: {
       findFirst: vi.fn(),
+      findUnique: vi.fn()
     },
     file: {
       findMany: vi.fn(),
       findFirst: vi.fn(),
+      findUnique: vi.fn(),
       create: vi.fn(),
+      update: vi.fn(),
     },
   },
 }));
@@ -41,8 +44,9 @@ vi.mock("database", () => ({
   },
 }));
 
-import { createFile } from "../src/controllers/file/createFile.controller";
-import { getAllFiles } from "../src/controllers/file/getAllFiles.controller";
+import { createFile } from "../../src/controllers/file/createFile.controller";
+import { getAllFiles } from "../../src/controllers/file/getAllFiles.controller";
+import { updateFile } from "../../src/controllers/file/update.controller";
 
 function createApp() {
   const app = express();
@@ -51,6 +55,7 @@ function createApp() {
 
   app.post("/project/:projectId/files", createFile);
   app.get("/project/:projectId/files", getAllFiles);
+  app.put("/project/:projectId/files/:fileId", updateFile);
 
   return app;
 }
@@ -61,7 +66,7 @@ describe("file routes", () => {
   });
 
   it("creates a file", async () => {
-    prismaMock.project.findFirst.mockResolvedValue({ id: PROJECT_ID });
+    prismaMock.project.findUnique.mockResolvedValue({ id: PROJECT_ID });
     prismaMock.file.findFirst.mockResolvedValue({
       id: PARENT_ID,
       type: "FOLDER",
@@ -79,7 +84,7 @@ describe("file routes", () => {
       });
 
     expect(response.status).toBe(201);
-    expect(prismaMock.project.findFirst).toHaveBeenCalledWith({
+    expect(prismaMock.project.findUnique).toHaveBeenCalledWith({
       where: {
         id: PROJECT_ID,
         userId: TEST_USER_ID,
@@ -114,6 +119,45 @@ describe("file routes", () => {
 
     expect(response.status).toBe(400);
     expect(prismaMock.file.create).not.toHaveBeenCalled();
+  });
+
+  it("updates a file", async () => {
+    prismaMock.file.findUnique.mockResolvedValue({
+      id: FILE_ID,
+      projectId: PROJECT_ID,
+    });
+    prismaMock.file.update.mockResolvedValue({
+      id: FILE_ID,
+    });
+
+    const response = await request(createApp())
+      .put(`/project/${PROJECT_ID}/files/${FILE_ID}`)
+      .send({
+        newName: "main.ts",
+        newContent: "console.log('updated');",
+        newPath: "/main.ts",
+      });
+
+    expect(response.status).toBe(200);
+    expect(prismaMock.file.findUnique).toHaveBeenCalledWith({
+      where: {
+        id: FILE_ID,
+        projectId: PROJECT_ID,
+        project: {
+          userId: TEST_USER_ID,
+        },
+      },
+    });
+    expect(prismaMock.file.update).toHaveBeenCalledWith({
+      where: {
+        id: FILE_ID,
+      },
+      data: {
+        name: "main.ts",
+        content: "console.log('updated');",
+        path: "/main.ts",
+      },
+    });
   });
 
   it("lists files for a project owned by the authenticated user", async () => {

@@ -43,8 +43,8 @@ vi.mock("database", () => ({
   },
 }));
 
-import { createProject } from "../src/controllers/projects/createProject.controller";
-import { getAllProjects } from "../src/controllers/projects/getAllProjects.controller";
+import { createProject } from "../../src/controllers/projects/createProject.controller";
+import { getAllProjects } from "../../src/controllers/projects/getAllProjects.controller";
 
 function createTestApp() {
   const app = express();

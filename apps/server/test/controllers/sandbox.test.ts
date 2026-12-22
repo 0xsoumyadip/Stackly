@@ -10,6 +10,7 @@ const { prismaMock, SandboxMock } = vi.hoisted(() => ({
         },
         sandbox: {
             findUnique: vi.fn(),
+            findFirst: vi.fn(),
             create: vi.fn(),
             update: vi.fn(),
             delete: vi.fn()
@@ -47,11 +48,11 @@ vi.mock("e2b", () => ({
     Sandbox: SandboxMock
 }))
 
-import { startSandbox } from "../src/controllers/sandbox/startSandbox.controller";
-import { getSandbox } from "../src/controllers/sandbox/getSandbox.controller";
+import { startSandbox } from "../../src/controllers/sandbox/startSandbox.controller";
+import { getSandbox } from "../../src/controllers/sandbox/getSandbox.controller";
 import { authenticateAs, E2B_SANDBOX_ID, PROJECT_ID, SANDBOX_ID, TEST_USER_ID } from "./helper";
-import { pauseSandbox } from "../src/controllers/sandbox/pauseSandbox.controller";
-import { deleteSandbox } from "../src/controllers/sandbox/deleteSandbox.controller";
+import { pauseSandbox } from "../../src/controllers/sandbox/pauseSandbox.controller";
+import { deleteSandbox } from "../../src/controllers/sandbox/deleteSandbox.controller";
 
 function createApp() {
     const app = express();
@@ -61,7 +62,7 @@ function createApp() {
     app.post("/sandbox/start/:projectId", startSandbox);
     app.post("/sandbox/:projectId/pause", pauseSandbox);
     app.delete("/sandbox/:projectId", deleteSandbox);
-    app.get("/sandbox/:sandboxId", getSandbox);
+    app.get("/sandbox/:projectId", getSandbox);
 
     return app;
 }
@@ -126,15 +127,22 @@ describe("sandbox routes", () => {
     });
 
     it("gets a sandbox", async () => {
-        prismaMock.sandbox.findUnique.mockResolvedValue({ id: SANDBOX_ID, status: "RUNNING" });
+        prismaMock.project.findUnique.mockResolvedValue({ id: PROJECT_ID });
+        prismaMock.sandbox.findFirst.mockResolvedValue({ id: SANDBOX_ID, status: "RUNNING" });
 
-        const response = await request(createApp()).get(`/sandbox/${SANDBOX_ID}`);
+        const response = await request(createApp()).get(`/sandbox/${PROJECT_ID}`);
 
         expect(response.status).toBe(200);
         expect(response.body.sandbox).toEqual({
             id: SANDBOX_ID,
             status: "RUNNING"
-        })
+        });
+        expect(prismaMock.project.findUnique).toHaveBeenCalledWith({
+            where: { id: PROJECT_ID, userId: TEST_USER_ID }
+        });
+        expect(prismaMock.sandbox.findFirst).toHaveBeenCalledWith({
+            where: { projectId: PROJECT_ID, userId: TEST_USER_ID }
+        });
     });
 
     it("pause a sandbox", async () => {

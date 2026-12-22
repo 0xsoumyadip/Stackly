@@ -129,8 +129,6 @@ model Project {
 
   sandbox Sandbox[]
   file    File[]
-
-  @@unique([userId])
 }
 
 model Terminal {
@@ -161,6 +159,4 @@ model File {
   updatedAt DateTime @updatedAt
 
   project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
-
-  @@unique([projectId])
 }

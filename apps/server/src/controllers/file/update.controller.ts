@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import { prisma } from "database";
+import { updateFileSchema } from "validation";
 
 export const updateFile = async (req: Request, res: Response) => {
   try {
@@ -20,10 +21,24 @@ export const updateFile = async (req: Request, res: Response) => {
       })
     }
 
+    const parsedData = updateFileSchema.safeParse({
+      projectId,
+      name: newName,
+      content: newContent,
+      path: newPath,
+    });
+
+    if(!parsedData.success){
+      return res.status(400).json({
+        success: false,
+        message: "IVALID CREDENTIALS"
+      })
+    }
+
     const existFile = await prisma.file.findUnique({
       where: {
         id: fileId,
-        projectId,
+        projectId: parsedData.data.projectId,
         project: {
           userId: req.user.id
         }
@@ -42,9 +57,9 @@ export const updateFile = async (req: Request, res: Response) => {
         id: existFile.id,
       },
       data: {
-        name: newName,
-        content: newContent,
-        path: newPath,
+        name: parsedData.data.name,
+        content: parsedData.data.content,
+        path: parsedData.data.path,
       },
     });
 
