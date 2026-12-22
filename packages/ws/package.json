@@ -1,0 +1,25 @@
+{
+  "name": "@repo/ws",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "bun check"
+  },
+  "exports": {
+    ".": "./index.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/ws": "^8.18.2"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "auth": "workspace:*",
+    "database": "workspace:*",
+    "e2b": "^2.68.0",
+    "ws": "^8.23.4"
+  }
+}

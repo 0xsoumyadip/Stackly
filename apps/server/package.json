@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@types/express": "^5.0.6",
+    "@repo/ws": "workspace:*",
     "auth": "workspace*",
     "database": "workspace*",
     "e2b": "^2.67.1",
