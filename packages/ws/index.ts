@@ -28,34 +28,32 @@ wss.on(
 );
 
 export function terminalConnection(server: Server) {
-    server.on("upgrade", async(req, socket, head) => {
-        try {
-            const session = await auth.api.getSession({
-                headers: req.headers
-            });
+  server.on("upgrade", async (req, socket, head) => {
+    try {
+      const session = await auth.api.getSession({
+        headers: req.headers,
+      });
 
-            if(!session) {
-                socket.write("HTTP/1.1 401 Unauthorized\r\n\r\n");
-                socket.destroy();
-                return;
-            }
+      if (!session) {
+        socket.write("HTTP/1.1 401 Unauthorized\r\n\r\n");
+        socket.destroy();
+        return;
+      }
 
-            const project = await validateProject(req, session.user.id);
+      const project = await validateProject(req, session.user.id);
 
-            if (!project) {
-                socket.write("HTTP/1.1 404 Not Found\r\n\r\n");
-                socket.destroy();
-                return;
-            }
+      if (!project) {
+        socket.write("HTTP/1.1 404 Not Found\r\n\r\n");
+        socket.destroy();
+        return;
+      }
 
-           wss.handleUpgrade(req, socket, head, (ws) => {
-            wss.emit("connection", ws, req, session, project.id);
-           });
-        } catch (error) {
-            socket.write(
-                "HTTP/1.1 500 Internal Server Error\r\n\r\n"
-            );
-            socket.destroy();
-        }
-    })
+      wss.handleUpgrade(req, socket, head, (ws) => {
+        wss.emit("connection", ws, req, session, project.id);
+      });
+    } catch (error) {
+      socket.write("HTTP/1.1 500 Internal Server Error\r\n\r\n");
+      socket.destroy();
+    }
+  });
 }

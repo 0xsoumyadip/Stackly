@@ -30,25 +30,39 @@ export async function handleTerminalConnection(
       rows: 24,
       cwd: "/home/user",
       onData: (data) => {
-        ws.send(data);
+        if(ws.readyState === ws.OPEN) {
+          ws.send(
+          JSON.stringify({
+            type: "output",
+            data: new TextDecoder().decode(data)
+          })
+        );
+        }
       },
     });
 
-    ws.on("message", async (message) => {
-      const payload = JSON.parse(message.toString());
-
-      if (payload.type === "input") {
-        await sandboxInfo.pty.sendInput(
-          terminal.pid,
-          new TextEncoder().encode(payload.data),
-        );
+    try {
+      ws.on("message", async (message) => {
+        const payload = JSON.parse(message.toString());
+  
+        if (payload.type === "input") {
+          await sandboxInfo.pty.sendInput(
+            terminal.pid,
+            new TextEncoder().encode(payload.data),
+          );
+        }
+  
+        if (payload.type === "exit") {
+          await sandboxInfo.pty.kill(terminal.pid);
+          ws.close(1000, "Terminal exited.");
+        }
+      });
+    } catch (error) {
+      console.error("Terminal message error: ", error);
+      if(ws.readyState === ws.OPEN){
+        ws.close(1011, "Invalid terminal message");
       }
-
-      if (payload.type === "exit") {
-        await sandboxInfo.pty.kill(terminal.pid);
-        ws.close(1000, "Terminal exited.");
-      }
-    });
+    }
 
     ws.on("close", () => {
       void sandboxInfo.pty.kill(terminal.pid).catch((error) => {
