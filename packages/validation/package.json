@@ -4,7 +4,9 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "typecheck": "bun check"
+    "typecheck": "bun check",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "exports": {
     ".": "./index.ts"
@@ -16,7 +18,8 @@
     "typescript": "^7"
   },
   "dependencies": {
-    "zod": "^4.6.7",
-    "database": "workspace*"
+    "database": "workspace*",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
   }
 }

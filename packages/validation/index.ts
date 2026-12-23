@@ -22,8 +22,8 @@ export const fileSchema = z.object({
     parentId: z.string().uuid("Please enter a valid parent id.").nullable(),
     name: z.string().trim(),
     path: z.string().trim(),
-    content: z.string().optional(),
-    type: z.enum(FileType).optional()
+    content: z.string(),
+    type: z.enum(FileType)
 });
 
 export const updateFileSchema = z.object({
