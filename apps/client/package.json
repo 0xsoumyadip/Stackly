@@ -10,8 +10,9 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
-    "auth": "workspace:*",
     "@repo/ui": "workspace:*",
+    "auth": "workspace:*",
+    "axios": "^1.23.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.96.0",

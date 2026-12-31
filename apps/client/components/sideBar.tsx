@@ -18,10 +18,10 @@ export function Sidebar() {
     const [collapse, setCollapsed] = useState(false);
 
     return (
-        <div className={` w-15 shadow-2xl flex flex-col items-center ${collapse ? "w-15" : "w-60"}`}>
+        <div className={` w-15 shadow-2xl flex flex-col items-center border ${collapse ? "w-15" : "w-60"}`}>
             <button onClick={() => setCollapsed(!collapse)}>
                 <PanelLeftClose
-                    className={`h-5 w-5 transition-transform
+                    className={`h-5 w-5 transition-transform 
               ${collapse ? "rotate-180" : ""}`}
                 />
             </button>
