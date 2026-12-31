@@ -14,7 +14,7 @@ interface AuthContextType {
 
 export const AuthContext = createContext<AuthContextType | null>(null);
 
-export function AuthProvider(children: React.ReactNode) {
+export function AuthProvider({children}: {children: React.ReactNode}) {
     const { data: session, isPending, error, refetch } = useSession();
 
     const value: AuthContextType = {

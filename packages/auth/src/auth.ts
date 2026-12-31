@@ -3,6 +3,7 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 import { prisma } from "database";
 export { fromNodeHeaders } from "better-auth/node";
+export { toNextJsHandler } from "better-auth/next-js";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -23,6 +24,17 @@ export const auth = betterAuth({
   },
   session: {
     expiresIn: 24 * 60 * 60,
+  },
+  user: {
+    additionalFields: {
+      username: {
+        type: "string",
+        required: false,
+      },
+    },
+    fields: {
+      name: "username",
+    },
   },
   plugins: [nextCookies()],
 });

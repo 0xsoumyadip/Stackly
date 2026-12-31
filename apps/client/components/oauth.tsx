@@ -5,27 +5,31 @@ import { useState } from "react";
 import { authClient } from "auth/client";
 import { toast } from "@repo/ui/components/sonner";
 
+type OAuthProvider = "google" | "github";
 
-export default function OAuth({ action, provider }: { action: string, provider: "string" }) {
+export default function OAuth({ action, provider, signUp }: { action: string, provider: OAuthProvider, signUp: boolean }) {
 
     const [isPending, setIsPending] = useState(false);
+    const errorDestination = signUp ? "/home" : "/signin"
 
     async function handleClick() {
-        await authClient.signIn.social({
+        const {error } = await authClient.signIn.social({
             provider,
-            callbackURL: "/callback",
+            callbackURL: "/",
+            errorCallbackURL: errorDestination,
             fetchOptions: {
                 onRequest: () => {
                     setIsPending(true);
                 },
                 onResponse: () => {
                     setIsPending(false);
-                },
-                onError: (err) => {
-                    toast.error(err.error.message);
                 }
             }
-        })
+        });
+
+        if(error) {
+            toast.error(error.message ?? "Failed to sign in");
+        }
     }
 
     return (
