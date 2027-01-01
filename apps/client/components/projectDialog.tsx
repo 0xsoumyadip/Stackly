@@ -27,12 +27,14 @@ export default function CreateProjectDialog({ open, onOpenChange }: CreateProjec
       const project = await projectService.createProject({name, language});
       if(!project.success) {
         toast.error("Project creation failed");
+        return;
       }
      
       toast.success("Project created successfully");
       const sandbox = await sandboxService.startSandbox(project.id);
       if(!sandbox.success) {
         toast.error("Sandbox creation failed");
+        return;
       }
 
       toast.success("Sandbox is running");

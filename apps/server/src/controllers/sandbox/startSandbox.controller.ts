@@ -15,7 +15,7 @@ export const startSandbox = async(req: Request, res: Response) => {
                 message: "INVALID PROJECT ID!!"
             })
         }
-        console.log(projectId);
+        
         const parsedData = sandboxSchema.safeParse({projectId});
 
         if(!parsedData.success) {

@@ -2,34 +2,42 @@
 
 import { projectService } from "@/services/projcet.service";
 import { Editor } from "@monaco-editor/react";
-import { toast } from "@repo/ui/components/sonner";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 
 export function CodeEditor() {
 
-    const id = useParams<{projcetId: string}>();
+    const { projectId } = useParams<{ projectId: string }>();
 
-    const { data, isPending, error } = useQuery({
-        queryKey: ["project", id],
-        queryFn: async () =>{
-            const res = await projectService.getProject(id.projcetId);
+    const { data: project, isPending, error } = useQuery({
+        queryKey: ["project", projectId],
+        queryFn: async () => {
+            const res = await projectService.getProject(projectId!);
 
-            return res.data.project;
+            return res.project;
         },
-        enabled: !!id
+        enabled: !!projectId
     });
 
-    if(error){
-        toast.error(error.message);
+    if (!projectId) {
+        return <div>Invalid project id.</div>;
     }
+
+    if (isPending) {
+        return <div>Loading project...</div>;
+    }
+
+    if (error || !project) {
+        return <div>Project not found.</div>;
+    }
+
 
     return (
         <>
             <Editor
                 height="100%"
                 width="100%"
-                language={data.language}
+                language={project.language}
                 theme="vs-light"
                 defaultValue={`function hello() {
   console.log("Hello World!");

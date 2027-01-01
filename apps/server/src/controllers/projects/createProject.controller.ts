@@ -27,7 +27,7 @@ export const createProject = async (req: Request, res: Response) => {
         return res.status(201).json({
             success: true,
             message: "Project created successfully",
-            id: project.id
+            project
         })
         
     } catch (error) {
