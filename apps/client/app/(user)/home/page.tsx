@@ -17,8 +17,11 @@ export default async function Home() {
     }
 
     return (
-        <div className="flex justify-between items-center">
-            <h1 className="text-4xl text-bold p-4">Welcome {session.user.username}</h1>
+        <div className="mx-auto flex flex-col justify-between p-8 gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1">
+                <p className="text-sm font-medium text-muted-foreground">Wolcome Back</p>
+            <h1 className=" font-sans text-3xl font-semibold tracking-tight text-foreground">{session.user.username}</h1>
+            </div>
             <CreateProjectButton/>
         </div>
     )
