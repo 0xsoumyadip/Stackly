@@ -8,7 +8,7 @@ export const createProject = async (req: Request, res: Response) => {
         const userId = req.user.id;
         const { name, language } = req.body;
         const parsedData = projectSchema.safeParse({userId, name, language});
-        console.log(parsedData.error);
+
         if(!parsedData.success) {
             return res.status(400).json({
                 success: false,
@@ -16,7 +16,7 @@ export const createProject = async (req: Request, res: Response) => {
             })
         }
 
-        await prisma.project.create({
+        const project = await prisma.project.create({
             data: {
                 userId: parsedData.data.userId,
                 name: parsedData.data.name,
@@ -26,7 +26,8 @@ export const createProject = async (req: Request, res: Response) => {
 
         return res.status(201).json({
             success: true,
-            message: "Project created successfully"
+            message: "Project created successfully",
+            id: project.id
         })
         
     } catch (error) {

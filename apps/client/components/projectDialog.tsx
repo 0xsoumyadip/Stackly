@@ -7,6 +7,8 @@ import { Button } from "@repo/ui/components/button";
 import { useState, type FormEvent } from "react";
 import { toast } from "@repo/ui/components/sonner";
 import { projectService } from "@/services/projcet.service";
+import { sandboxService } from "@/services/sandbox.service";
+import { useRouter } from "next/navigation";
 
 interface CreateProjectDialogProps {
   open: boolean,
@@ -17,21 +19,29 @@ export default function CreateProjectDialog({ open, onOpenChange }: CreateProjec
 
   const [name, setName] = useState("");
   const [language, setLanguage] = useState("");
+  const router = useRouter();
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    onOpenChange(false);
     try {
-      const response = await projectService.createProject({name, language});
-      if(!response.success) {
+      const project = await projectService.createProject({name, language});
+      if(!project.success) {
         toast.error("Project creation failed");
       }
+     
+      toast.success("Project created successfully");
+      const sandbox = await sandboxService.startSandbox(project.id);
+      if(!sandbox.success) {
+        toast.error("Sandbox creation failed");
+      }
 
-      toast.success(response.message);
+      toast.success("Sandbox is running");
+      router.push(`/workspace/${project.id}`);
     } catch (error) {
       console.error(error);
       toast.error("Create project error");
     }
+    onOpenChange(false);
   }
 
   return (

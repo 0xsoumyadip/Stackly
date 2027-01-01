@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Toaster } from "@repo/ui/components/sonner";
-import { AuthProvider } from "@/lib/auth-context";
+import { AuthProvider } from "@/providers/auth-context";
 import "./globals.css";
+import { QueryProvider } from "@/providers/query-provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +28,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <AuthProvider>
+          <QueryProvider>
           {children}
+          </QueryProvider>
           <Toaster />
         </AuthProvider>
       </body>

@@ -2,8 +2,8 @@ import { http } from "@/lib/http-client.ts";
 import { CreateProjectInput } from "@/types/project";
 
 export const projectService = {
-    getProject: async() => {
-        const { data } = await http.get("/projects");
+    getProject: async(projectId: string) => {
+        const { data } = await http.get(`/projects/${projectId}`);
         return data;
     },
 
