@@ -3,6 +3,7 @@ import type { IncomingMessage, Server } from "node:http";
 import { auth } from "auth";
 import { validateProject } from "./src/validateProject";
 import { handleTerminalConnection } from "./src/modules/terminal.connection";
+import { prisma } from "database";
 
 const wss = new WebSocketServer({ noServer: true });
 
@@ -14,16 +15,14 @@ wss.on(
   "connection",
   (
     ws: WebSocket,
-    req: IncomingMessage,
-    session: Session,
-    projectId: string | undefined,
+    e2bSandboxId: string | undefined,
   ) => {
-    if (!projectId) {
+    if (!e2bSandboxId) {
       ws.close(4404, "Project not found.");
       return;
     }
 
-    void handleTerminalConnection(ws, session, projectId);
+    void handleTerminalConnection(ws, e2bSandboxId);
   },
 );
 
@@ -48,8 +47,21 @@ export function terminalConnection(server: Server) {
         return;
       }
 
+      const sandbox = await prisma.sandbox.findFirst({
+        where: {
+          projectId: project.id,
+          userId: session.user.id,
+        },
+      });
+
+      if (!sandbox) {
+        socket.write("HTTP/1.1 404 Not Found\r\n\r\n");
+        socket.destroy();
+        return;
+      }
+
       wss.handleUpgrade(req, socket, head, (ws) => {
-        wss.emit("connection", ws, req, session, project.id);
+        wss.emit("connection", ws, req, session, sandbox.e2bSandboxId);
       });
     } catch (error) {
       socket.write("HTTP/1.1 500 Internal Server Error\r\n\r\n");

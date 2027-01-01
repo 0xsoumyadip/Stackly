@@ -6,6 +6,11 @@ export { fromNodeHeaders } from "better-auth/node";
 export { toNextJsHandler } from "better-auth/next-js";
 
 export const auth = betterAuth({
+  advanced: {
+    database: {
+      generateId: "uuid"
+    }
+  },
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),

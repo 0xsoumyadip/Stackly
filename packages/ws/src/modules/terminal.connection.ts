@@ -1,29 +1,12 @@
 import type WebSocket from "ws";
-import type { Session } from "../..";
-import { prisma } from "database";
 import { Sandbox } from "e2b";
 
 export async function handleTerminalConnection(
   ws: WebSocket,
-  session: Session,
-  projectId: string,
+  e2bSandboxId: string,
 ) {
   try {
-    const sandbox = await prisma.sandbox.findFirst({
-      where: {
-        projectId,
-        project: {
-          userId: session.user.id,
-        },
-      },
-    });
-
-    if (!sandbox) {
-      ws.close(4404, "Sandbox not found.");
-      return;
-    }
-
-    const sandboxInfo = await Sandbox.connect(sandbox.e2bSandboxId);
+    const sandboxInfo = await Sandbox.connect(e2bSandboxId);
 
     const terminal = await sandboxInfo.pty.create({
       cols: 80,

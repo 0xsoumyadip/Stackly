@@ -5,23 +5,36 @@ import { Label } from "@repo/ui/components/label";
 import { Input } from "@repo/ui/components/input";
 import { Button } from "@repo/ui/components/button";
 import { useState, type FormEvent } from "react";
+import { toast } from "@repo/ui/components/sonner";
+import { projectService } from "@/services/projcet.service";
 
 interface CreateProjectDialogProps {
-    open: boolean,
-    onOpenChange: (open: boolean) => void
+  open: boolean,
+  onOpenChange: (open: boolean) => void
 }
 
-export default function CreateProjectDialog({open, onOpenChange}: CreateProjectDialogProps) {
+export default function CreateProjectDialog({ open, onOpenChange }: CreateProjectDialogProps) {
 
-    const [name, setName] = useState("");
-    const [language, setLanguage] = useState("");
+  const [name, setName] = useState("");
+  const [language, setLanguage] = useState("");
 
-    async function handleSubmit(e: FormEvent<HTMLFormElement>) {
-        e.preventDefault();
-        onOpenChange(false);
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    onOpenChange(false);
+    try {
+      const response = await projectService.createProject({name, language});
+      if(!response.success) {
+        toast.error("Project creation failed");
+      }
+
+      toast.success(response.message);
+    } catch (error) {
+      console.error(error);
+      toast.error("Create project error");
     }
+  }
 
-    return ( 
+  return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
@@ -40,7 +53,7 @@ export default function CreateProjectDialog({open, onOpenChange}: CreateProjectD
             />
           </div>
 
-           <div className="space-y-2">
+          <div className="space-y-2">
             <Label htmlFor="language">Language Name</Label>
             <Input
               id="language"
@@ -57,5 +70,5 @@ export default function CreateProjectDialog({open, onOpenChange}: CreateProjectD
         </form>
       </DialogContent>
     </Dialog>
-    )
+  )
 }

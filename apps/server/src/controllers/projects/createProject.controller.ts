@@ -8,7 +8,7 @@ export const createProject = async (req: Request, res: Response) => {
         const userId = req.user.id;
         const { name, language } = req.body;
         const parsedData = projectSchema.safeParse({userId, name, language});
-
+        console.log(parsedData.error);
         if(!parsedData.success) {
             return res.status(400).json({
                 success: false,
