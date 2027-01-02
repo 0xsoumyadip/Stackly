@@ -1,5 +1,5 @@
 import { http } from "@/lib/http-client.ts";
-import { CreateProjectInput } from "@/types/project";
+import { CreateProjectInput } from "@/types/project.type";
 
 export const projectService = {
     getProject: async(projectId: string) => {

@@ -1,4 +1,4 @@
-import { CodeEditor } from "@/components/code-editor";
+import { CodeEditor } from "@/components/editor/code-editor";
 
 export default function WorkSpace() {
     return (

@@ -40,8 +40,8 @@ export function CodeEditor() {
                 language={project.language}
                 theme="vs-light"
                 defaultValue={`function hello() {
-  console.log("Hello World!");
-}`}
+                    console.log("Hello World!");
+                }`}
                 options={{
                     fontSize: 14,
                     minimap: {
